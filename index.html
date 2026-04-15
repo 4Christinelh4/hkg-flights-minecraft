@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⛏ HKG Flight Finder — Minecraft Edition</title>
+
+  <!-- Pixel font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Favicon: pickaxe emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛏</text></svg>" />
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+  <header>
+    <span class="header-icon">⛏️</span>
+    <h1>HKG FLIGHT FINDER</h1>
+    <p class="header-sub">
+      🛫 HONG KONG → ASIA &nbsp;|&nbsp; MAJOR AIRLINES &nbsp;|&nbsp; ARRIVAL 13:00–20:00
+    </p>
+  </header>
+
+  <!-- ═══ MAIN ══════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── SETUP SCREEN ─────────────────────────────────────── -->
+    <div id="screen-setup" class="screen">
+      <div class="setup-box mc-panel">
+        <h2>⚙ CONFIGURE API KEY</h2>
+
+        <p class="setup-desc">
+          This app fetches <strong style="color:#FFD700">live flight prices</strong> from
+          <a href="https://tequila.kiwi.com/" target="_blank" rel="noopener">Kiwi.com Tequila API</a>
+          on every load — no cached data.<br /><br />
+          You need a <strong style="color:#3ADDE8">free API key</strong> to get started:
+        </p>
+
+        <ol class="setup-steps">
+          <li>Visit <a href="https://tequila.kiwi.com/" target="_blank" rel="noopener">tequila.kiwi.com</a> and create a free account</li>
+          <li>Go to <strong>My API Keys</strong> and create a new key</li>
+          <li>Paste the key below and press <strong>SEARCH FLIGHTS</strong></li>
+        </ol>
+
+        <form id="setup-form" autocomplete="off">
+          <label class="field-label" for="api-key-input">▶ KIWI TEQUILA API KEY</label>
+          <input
+            id="api-key-input"
+            class="mc-input"
+            type="password"
+            placeholder="Paste your API key here..."
+            required
+            spellcheck="false"
+            autocomplete="off"
+          />
+          <button type="submit" class="mc-btn btn-green">⛏ SEARCH FLIGHTS</button>
+        </form>
+
+        <p style="font-size:6px;color:#555;margin-top:16px;text-align:center;">
+          Your key is saved in browser localStorage only — never sent anywhere except Kiwi.com
+        </p>
+      </div>
+    </div>
+
+    <!-- ─── LOADING SCREEN ────────────────────────────────────── -->
+    <div id="screen-loading" class="screen">
+      <span class="pickaxe-anim">⛏</span>
+      <div class="loading-title">MINING FLIGHT DATA...</div>
+
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+      <div id="progress-label">LOADING 0/7 DESTINATIONS...</div>
+      <div id="status-msg"></div>
+    </div>
+
+    <!-- ─── RESULTS SCREEN ────────────────────────────────────── -->
+    <div id="screen-results" class="screen">
+
+      <!-- toolbar -->
+      <div class="results-toolbar">
+        <h2>✈ FLIGHT RESULTS</h2>
+        <div class="toolbar-actions">
+          <button id="btn-refresh" class="mc-btn btn-gold">⟳ REFRESH</button>
+          <button id="btn-change-key" class="mc-btn btn-small">⚙ API KEY</button>
+        </div>
+      </div>
+
+      <!-- meta chips -->
+      <div id="results-meta"></div>
+
+      <!-- cards -->
+      <div id="results-container"></div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════ -->
+  <footer>
+    <p>
+      ⛏ Built with TypeScript &amp; ❤ &nbsp;|&nbsp;
+      Data: <a href="https://tequila.kiwi.com/" target="_blank" rel="noopener">Kiwi.com Tequila API</a>
+      &nbsp;|&nbsp; Prices in HKD &nbsp;|&nbsp; Filtered: major airlines, arrival 13:00–20:00
+    </p>
+  </footer>
+
+  <!-- compiled TypeScript -->
+  <script type="module" src="dist/app.js"></script>
+
+</body>
+</html>

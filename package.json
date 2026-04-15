@@ -1,0 +1,12 @@
+{
+  "name": "hkg-flights-minecraft",
+  "version": "1.0.0",
+  "description": "⛏ HKG → Asia cheap flights finder with Minecraft pixel aesthetic",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
